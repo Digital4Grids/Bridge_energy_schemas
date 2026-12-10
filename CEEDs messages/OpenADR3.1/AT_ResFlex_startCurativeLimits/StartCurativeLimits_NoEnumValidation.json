@@ -1,0 +1,139 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "",
+	"author": "woutvanv, N.V. Nederlandse Gasunie",
+	"schemadetails": "Schema date: Monday, 9 November 2026 13:33:25 Generator date: 05/11/2026 14:40:47",
+	"description": "Server provided representation of event", 
+	"type": "object", 
+	"properties": {
+		"programID": {"$ref": "#/$defs/objectID"}, 
+		"eventName": {"type": "string"}, 
+		"priority": {"type": "integer"}, 
+		"targetsList": {
+			"type": "array",
+			"items": {
+				"$ref": "#/$defs/targets"
+			}
+		}, 
+		"intervalPeriod": {"$ref": "#/$defs/intervalPeriod"} , 
+		"payloadDescriptorsList": {
+			"type": "array",
+			"items": {
+				"$ref": "#/$defs/payloadDescriptors"
+			}
+		}, 
+		"intervalsList": {
+			"type": "array",
+			"items": {
+				"$ref": "#/$defs/intervals"
+			}
+		}
+	}, 
+	"required": ["programID", "priority"]
+	,
+	"$defs": {
+		"targets":
+		{
+			"type": "object", 
+			"properties": {
+				"item": {"type": "string"}
+			}, 
+			"required": ["item"]
+		}, 
+		"intervalPeriod":
+		{
+			"description": "Defines temporal aspects of intervals.\r\nA start of \"0001-01-01\" or \"0001-01-01T00:00:00\" may indicate \u0027now\u0027. See User Guide.\r\nA duration of \"P9999Y\" may indicate infinity. See User Guide.\r\nA randomizeStart indicates absolute range of client applied offset to start. See User Guide.", 
+			"type": "object", 
+			"properties": {
+				"start": {"$ref": "#/$defs/dateTimeType"}, 
+				"duration": {"$ref": "#/$defs/duration"}, 
+				"randomizeStart": {"$ref": "#/$defs/duration"}
+			}		}, 
+		"payloadDescriptors":
+		{
+			"description": "Contextual information used to interpret event valuesMap values.\r\nE.g. a PRICE payload simply contains a price value, an\r\nassociated descriptor provides necessary context such as units and currency.", 
+			"type": "object", 
+			"properties": {
+				"objectType": {"$ref": "#/$defs/objectTypes"}, 
+				"payloadType": {"$ref": "#/$defs/payloadType"}, 
+				"units": {"$ref": "#/$defs/units"}
+			}, 
+			"required": ["objectType", "payloadType"]
+		}, 
+		"intervals":
+		{
+			"description": "An object defining a temporal window and a list of valuesMaps.\r\nif intervalPeriod present may set temporal aspects of interval or override event.intervalPeriod.", 
+			"type": "object", 
+			"properties": {
+				"id": {"type": "integer"}, 
+				"payloads": {"$ref": "#/$defs/payloads"} 
+			}, 
+			"required": ["id"]
+		}, 
+		"payloads":
+		{
+			"type": "object", 
+			"properties": {
+				"type": {"type": "string"}, 
+				"valuesList": {
+					"type": "array",
+					"items": {
+						"$ref": "#/$defs/values"
+					}
+				}
+			}, 
+			"required": ["type", "valuesList"]
+		}, 
+		"values":
+		{
+			"type": "object", 
+			"properties": {
+				"number": {"type": "number"}, 
+				"integer": {"type": "integer"}, 
+				"string": {"type": "string"}, 
+				"boolean": {"type": "boolean"}, 
+				"point": {"$ref": "#/$defs/point"}
+			}		}, 
+		"dateTimeType": {
+			"$ref": "#/$defs/dateTime" 
+			},
+				"dateTime": {
+				"type": "string",
+				"format": "date-time"
+				},
+		"duration": {
+			"type": "string" ,
+			"pattern": "-?P(?=\\d|[DT])(?:\\d+Y)?(?:\\d+M)?(?:\\d+W)?(?:\\d+D)?(?:T(?=\\d)(?:\\d+H)?(?:\\d+M)?(?:\\d+(?:\\.\\d+)?S)?)?"
+		},
+		"objectID": {
+			"type": "string" ,
+			"maxLength": 128,
+			"minLength": 1,
+			"pattern": "^[a-zA-Z0-9_-]*$"
+		},
+		"objectTypes": {
+			"type": "string", 
+			"enum": [ "PROGRAM","EVENT","REPORT","SUBSCRIPTION","VEN","RESOURCE" ]
+		},
+		"payloadType": {
+			"type": "string" ,
+			"maxLength": 128,
+			"minLength": 1
+		},
+		"point":
+		{
+			"description": "A pair of floats typically used as a point on a 2 dimensional grid.", 
+			"type": "object", 
+			"properties": {
+				"x": {"type": "string"}, 
+				"y": {"type": "string"}
+			}, 
+			"required": ["x", "y"]
+		}, 
+		"units": {
+			"type": "string" ,
+			"maxLength": 128,
+			"minLength": 1
+		}
+	}
+}

@@ -1,0 +1,31 @@
+{
+"eventName": "rfl_Curative_gcp",
+"programID": "ReferencnergyCurve",
+"priority": 10, 
+"targets": [
+"ven_nooe_00000001_gcp001" 
+],
+"intervalPeriod": {
+"start": "0001-01-01T00:00:00Z",
+"duration": "PT2H",
+"randomizeStart": "PT30S"
+},
+"payloadDescriptors": [
+{
+"objectType": "EVENT_PAYLOAD_DESCRIPTOR",
+"payloadType": "EXPORT_CAPACITY_LIMIT",
+"units": "KW" 
+}
+],
+"intervals": [
+{
+"id": 0,
+"payloads": [
+{
+"type": "EXPORT_CAPACITY_LIMIT",
+"values": [0] 
+}
+]
+}
+]
+}
