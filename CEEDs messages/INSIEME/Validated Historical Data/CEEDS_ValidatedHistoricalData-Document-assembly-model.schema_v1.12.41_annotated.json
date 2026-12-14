@@ -1,7 +1,7 @@
 {
     "$id": "file:///C:/Users/Public/Documents/iec.ch/TC57/2020/CEEDS_ValidatedHistoricalData-Document-assembly-model.schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "title": "CEEDS_ValidatedHistoricalData-Document-assembly-model  profile generated 2026-10-13 11:41:33.591314",
+    "title": "CEEDS_ValidatedHistoricalData-Document-assembly-model  profile generated 2026-12-14 14:38:57.250374",
     "description": "",
     "namespace": "http://iec.ch/TC57/2020/CEEDS_ValidatedHistoricalData-Document-assembly-model#",
     "type": "object",
@@ -14,6 +14,51 @@
     "definitions": {
         "CEEDS_ValidatedHistoricalData-Document-assembly-model": {
             "$ref": "#"
+        },
+        "EnvAsset": {
+            "id": "#EnvAsset",
+            "title": "EnvAsset",
+            "description": "EnvAsset is an energy data space specific attribute referring to the Asset from which data is being requested",
+            "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "meterId": {
+                    "description": "meterId is an energy data space specific attribute that specifies the id of the meter that measures the asset.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.meterId",
+                    "type": "string"
+                },
+                "operatorId": {
+                    "description": "operatorId is an energy data space specific attribute that specifies the id operator of the asset refered to.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.operatorId",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "type is an energy data space specific attribute that specifies type of asset refered to.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.type",
+                    "type": "string"
+                }
+            }
+        },
+        "Envelope": {
+            "id": "#Envelope",
+            "title": "Envelope",
+            "description": "The envelope entity  is a non-CIM object used in an energy data space environment to serve as a central top-level entity connecting the MarketDocumentHeader (energy data space specific context information block) with the regular CIM MarketDocument.",
+            "modelReference": "http://iec.ch/TC57/CIM100#Envelope",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "MessageDocumentHeader": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Envelope.MessageDocumentHeader",
+                    "$ref": "#/definitions/MessageDocumentHeader"
+                },
+                "VHD_MarketDocument": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#MarketDocument",
+                    "$ref": "#/definitions/VHD_MarketDocument"
+                }
+            }
         },
         "MessageDocumentHeader": {
             "id": "#MessageDocumentHeader",
@@ -103,94 +148,113 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "energyQuality_Quantity.quality": {
-                    "description": "The description of the quality of the quantity.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quality",
-                    "$ref": "#/definitions/Quality_String"
-                },
-                "energyQuality_Quantity.quantity": {
-                    "description": "The quantity value.\r\nThe association role provides the information about what is expressed.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quantity",
-                    "type": "number"
-                },
-                "energyQuality_Quantity.quantityDefinition.commodityFlowOccurence": {
-                    "description": "The direction of flow, such as that of water or electricity, for the quantity. Quantities can be for measurements, or expected future values, e.g. forecast, schedule, instruction.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.commodityFlowOccurence",
-                    "$ref": "#/definitions/CommodityDirectionKind"
-                },
-                "energyQuality_Quantity.quantityDefinition.mRID": {
-                    "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in IETF RFC 4122, for the mRID. The use of UUID is strongly recommended.\r\nFor CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.mRID",
-                    "type": "string"
-                },
-                "energyQuality_Quantity.quantityDefinition.measurement_Unit.name": {
-                    "description": "The identification of the formal code for a measurement unit (UN/ECE Recommendation 20).\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Unit.name",
-                    "$ref": "#/definitions/MeasurementUnitKind_String"
-                },
-                "energyQuality_Quantity.quantityDefinition.quantityQualifier": {
-                    "description": "Role or characteristic of the quantity type. For example: average measured value, minimum measured value, maximum measured value, forecast expected value, forecast lower bound, forecast upper bound, lower operational limit, upper operational limit.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.quantityQualifier",
-                    "type": "string"
-                },
-                "energyQuality_Quantity.quantityDefinition.quantityType": {
-                    "description": "Describes an observable property that can be measured and quantified numerically. Electricity related examples are ActivePower, ReactivePower, ActiveEnergy, ReactiveEnergy.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.quantityType",
-                    "type": "string"
-                },
-                "energyQuality_Quantity.type": {
-                    "description": "The description of the type of the quantity.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.type",
-                    "type": "string"
-                },
-                "energy_Quantity.quality": {
-                    "description": "The description of the quality of the quantity.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quality",
-                    "$ref": "#/definitions/Quality_String"
-                },
-                "energy_Quantity.quantity": {
-                    "description": "The quantity value.\r\nThe association role provides the information about what is expressed.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quantity",
-                    "type": "number"
-                },
-                "energy_Quantity.quantityDefinition.commodityFlowOccurence": {
-                    "description": "The direction of flow, such as that of water or electricity, for the quantity. Quantities can be for measurements, or expected future values, e.g. forecast, schedule, instruction.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.commodityFlowOccurence",
-                    "$ref": "#/definitions/CommodityDirectionKind"
-                },
-                "energy_Quantity.quantityDefinition.mRID": {
-                    "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in IETF RFC 4122, for the mRID. The use of UUID is strongly recommended.\r\nFor CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.mRID",
-                    "type": "string"
-                },
-                "energy_Quantity.quantityDefinition.measurement_Unit.name": {
-                    "description": "The identification of the formal code for a measurement unit (UN/ECE Recommendation 20).\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Unit.name",
-                    "$ref": "#/definitions/MeasurementUnitKind_String"
-                },
-                "energy_Quantity.quantityDefinition.quantityQualifier": {
-                    "description": "Role or characteristic of the quantity type. For example: average measured value, minimum measured value, maximum measured value, forecast expected value, forecast lower bound, forecast upper bound, lower operational limit, upper operational limit.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.quantityQualifier",
-                    "type": "string"
-                },
-                "energy_Quantity.quantityDefinition.quantityType": {
-                    "description": "Describes an observable property that can be measured and quantified numerically. Electricity related examples are ActivePower, ReactivePower, ActiveEnergy, ReactiveEnergy.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.quantityType",
-                    "type": "string"
-                },
-                "energy_Quantity.type": {
-                    "description": "The description of the type of the quantity.\n\r--- The Quantity information associated with a given Point.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.type",
-                    "type": "string"
-                },
                 "position": {
                     "description": "A sequential value representing the relative position within a given time interval.",
                     "modelReference": "http://iec.ch/TC57/CIM100#Point.position",
                     "$ref": "#/definitions/Position_Integer"
+                },
+                "EnergyQuality_Quantity": {
+                    "description": "The Quantity information associated with a given Point.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity",
+                    "$ref": "#/definitions/Quantity"
+                },
+                "Energy_Quantity": {
+                    "description": "The Quantity information associated with a given Point.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity",
+                    "$ref": "#/definitions/Quantity"
                 }
             },
             "required": [
                 "position"
+            ]
+        },
+        "Quantity": {
+            "id": "#Quantity",
+            "title": "Quantity",
+            "description": "Description of quantities needed in the data exchange. \r\nThe type of the quantity is described either by the role of the association or the quantityType attribute.\r\nThe quality attribute provides the information about the quality of the quantity (measured, estimated, etc.).",
+            "modelReference": "http://iec.ch/TC57/CIM100#Quantity",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "quality": {
+                    "description": "The description of the quality of the quantity.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quality",
+                    "$ref": "#/definitions/Quality_String"
+                },
+                "quantity": {
+                    "description": "The quantity value.\r\nThe association role provides the information about what is expressed.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quantity",
+                    "type": "number"
+                },
+                "type": {
+                    "description": "The description of the type of the quantity.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.type",
+                    "type": "string"
+                },
+                "QuantityDefinition": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.QuantityDefinition",
+                    "$ref": "#/definitions/QuantityDefinitionRef"
+                }
+            },
+            "required": [
+                "quantity"
+            ]
+        },
+        "QuantityDefinitionRef": {
+            "description": "Defines the characteristics of the quantities included in TimeSeries. QuantityDefinitions may be defined and referenced by the Quantity instances to further describe the Quantity values.",
+            "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "ref": {
+                    "modefReference": "",
+                    "type": "string"
+                },
+                "referenceType": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "ref"
+            ]
+        },
+        "QuantityDefinition": {
+            "id": "#QuantityDefinition",
+            "title": "QuantityDefinition",
+            "description": "Defines the characteristics of the quantities included in TimeSeries. QuantityDefinitions may be defined and referenced by the Quantity instances to further describe the Quantity values.",
+            "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "mRID": {
+                    "description": "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in IETF RFC 4122, for the mRID. The use of UUID is strongly recommended.\r\nFor CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition.mRID",
+                    "type": "string"
+                },
+                "commodityFlowOccurence": {
+                    "description": "The direction of flow, such as that of water or electricity, for the quantity. Quantities can be for measurements, or expected future values, e.g. forecast, schedule, instruction.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition.commodityFlowOccurence",
+                    "$ref": "#/definitions/CommodityDirectionKind"
+                },
+                "measurement_Unit.name": {
+                    "description": "The identification of the formal code for a measurement unit (UN/ECE Recommendation 20).",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Unit.name",
+                    "$ref": "#/definitions/MeasurementUnitKind_String"
+                },
+                "quantityQualifier": {
+                    "description": "Role or characteristic of the quantity type. For example: average measured value, minimum measured value, maximum measured value, forecast expected value, forecast lower bound, forecast upper bound, lower operational limit, upper operational limit.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition.quantityQualifier",
+                    "type": "string"
+                },
+                "quantityType": {
+                    "description": "Describes an observable property that can be measured and quantified numerically. Electricity related examples are ActivePower, ReactivePower, ActiveEnergy, ReactiveEnergy.",
+                    "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition.quantityType",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "measurement_Unit.name"
             ]
         },
         "Series_Period": {
@@ -416,6 +480,15 @@
                         "$ref": "#/definitions/Series_Period"
                     },
                     "minItems": 0
+                },
+                "QuantityDefinition": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#TimeSeries.QuantityDefinition",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/QuantityDefinition"
+                    },
+                    "minItems": 0
                 }
             },
             "required": [
@@ -512,51 +585,6 @@
                 "sender_MarketParticipant.marketRole.type",
                 "TimeSeries"
             ]
-        },
-        "EnvAsset": {
-            "id": "#EnvAsset",
-            "title": "EnvAsset",
-            "description": "EnvAsset is an energy data space specific attribute referring to the Asset from which data is being requested",
-            "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "meterId": {
-                    "description": "meterId is an energy data space specific attribute that specifies the id of the meter that measures the asset.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.meterId",
-                    "type": "string"
-                },
-                "operatorId": {
-                    "description": "operatorId is an energy data space specific attribute that specifies the id operator of the asset refered to.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.operatorId",
-                    "type": "string"
-                },
-                "type": {
-                    "description": "type is an energy data space specific attribute that specifies type of asset refered to.",
-                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.type",
-                    "type": "string"
-                }
-            }
-        },
-        "Envelope": {
-            "id": "#Envelope",
-            "title": "Envelope",
-            "description": "The envelope entity  is a non-CIM object used in an energy data space environment to serve as a central top-level entity connecting the MarketDocumentHeader (energy data space specific context information block) with the regular CIM MarketDocument.",
-            "modelReference": "http://iec.ch/TC57/CIM100#Envelope",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "MessageDocumentHeader": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Envelope.MessageDocumentHeader",
-                    "$ref": "#/definitions/MessageDocumentHeader"
-                },
-                "VHD_MarketDocument": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#MarketDocument",
-                    "$ref": "#/definitions/VHD_MarketDocument"
-                }
-            }
         },
         "ESMP_DateTime": {
             "id": "#ESMP_DateTime",

@@ -1,7 +1,7 @@
 {
     "$id": "file:///C:/Users/Public/Documents/iec.ch/TC57/2020/CEEDS_ValidatedHistoricalData-Document-assembly-model.schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
-    "title": "CEEDS_ValidatedHistoricalData-Document-assembly-model  profile generated 2026-10-13 11:42:16.137902",
+    "title": "CEEDS_ValidatedHistoricalData-Document-assembly-model  profile generated 2026-12-14 14:38:28.915935",
     "description": "",
     "namespace": "http://iec.ch/TC57/2020/CEEDS_ValidatedHistoricalData-Document-assembly-model#",
     "type": "object",
@@ -14,6 +14,51 @@
     "definitions": {
         "CEEDS_ValidatedHistoricalData-Document-assembly-model": {
             "$ref": "#"
+        },
+        "EnvAsset": {
+            "id": "#EnvAsset",
+            "title": "EnvAsset",
+            "description": "",
+            "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "meterId": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.meterId",
+                    "type": "string"
+                },
+                "operatorId": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.operatorId",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.type",
+                    "type": "string"
+                }
+            }
+        },
+        "Envelope": {
+            "id": "#Envelope",
+            "title": "Envelope",
+            "description": "",
+            "modelReference": "http://iec.ch/TC57/CIM100#Envelope",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "MessageDocumentHeader": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Envelope.MessageDocumentHeader",
+                    "$ref": "#/definitions/MessageDocumentHeader"
+                },
+                "VHD_MarketDocument": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#MarketDocument",
+                    "$ref": "#/definitions/VHD_MarketDocument"
+                }
+            }
         },
         "MessageDocumentHeader": {
             "id": "#MessageDocumentHeader",
@@ -103,94 +148,113 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "energyQuality_Quantity.quality": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quality",
-                    "$ref": "#/definitions/Quality_String"
-                },
-                "energyQuality_Quantity.quantity": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quantity",
-                    "type": "number"
-                },
-                "energyQuality_Quantity.quantityDefinition.commodityFlowOccurence": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.commodityFlowOccurence",
-                    "$ref": "#/definitions/CommodityDirectionKind"
-                },
-                "energyQuality_Quantity.quantityDefinition.mRID": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.mRID",
-                    "type": "string"
-                },
-                "energyQuality_Quantity.quantityDefinition.measurement_Unit.name": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Unit.name",
-                    "$ref": "#/definitions/MeasurementUnitKind_String"
-                },
-                "energyQuality_Quantity.quantityDefinition.quantityQualifier": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.quantityQualifier",
-                    "type": "string"
-                },
-                "energyQuality_Quantity.quantityDefinition.quantityType": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.quantityType",
-                    "type": "string"
-                },
-                "energyQuality_Quantity.type": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.type",
-                    "type": "string"
-                },
-                "energy_Quantity.quality": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quality",
-                    "$ref": "#/definitions/Quality_String"
-                },
-                "energy_Quantity.quantity": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quantity",
-                    "type": "number"
-                },
-                "energy_Quantity.quantityDefinition.commodityFlowOccurence": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.commodityFlowOccurence",
-                    "$ref": "#/definitions/CommodityDirectionKind"
-                },
-                "energy_Quantity.quantityDefinition.mRID": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.mRID",
-                    "type": "string"
-                },
-                "energy_Quantity.quantityDefinition.measurement_Unit.name": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Unit.name",
-                    "$ref": "#/definitions/MeasurementUnitKind_String"
-                },
-                "energy_Quantity.quantityDefinition.quantityQualifier": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.quantityQualifier",
-                    "type": "string"
-                },
-                "energy_Quantity.quantityDefinition.quantityType": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#quantityDefinition.quantityType",
-                    "type": "string"
-                },
-                "energy_Quantity.type": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.type",
-                    "type": "string"
-                },
                 "position": {
                     "description": "",
                     "modelReference": "http://iec.ch/TC57/CIM100#Point.position",
                     "$ref": "#/definitions/Position_Integer"
+                },
+                "EnergyQuality_Quantity": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity",
+                    "$ref": "#/definitions/Quantity"
+                },
+                "Energy_Quantity": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity",
+                    "$ref": "#/definitions/Quantity"
                 }
             },
             "required": [
                 "position"
+            ]
+        },
+        "Quantity": {
+            "id": "#Quantity",
+            "title": "Quantity",
+            "description": "",
+            "modelReference": "http://iec.ch/TC57/CIM100#Quantity",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "quality": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quality",
+                    "$ref": "#/definitions/Quality_String"
+                },
+                "quantity": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.quantity",
+                    "type": "number"
+                },
+                "type": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.type",
+                    "type": "string"
+                },
+                "QuantityDefinition": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Quantity.QuantityDefinition",
+                    "$ref": "#/definitions/QuantityDefinitionRef"
+                }
+            },
+            "required": [
+                "quantity"
+            ]
+        },
+        "QuantityDefinitionRef": {
+            "description": "Defines the characteristics of the quantities included in TimeSeries. QuantityDefinitions may be defined and referenced by the Quantity instances to further describe the Quantity values.",
+            "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "ref": {
+                    "modefReference": "",
+                    "type": "string"
+                },
+                "referenceType": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "ref"
+            ]
+        },
+        "QuantityDefinition": {
+            "id": "#QuantityDefinition",
+            "title": "QuantityDefinition",
+            "description": "",
+            "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "mRID": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition.mRID",
+                    "type": "string"
+                },
+                "commodityFlowOccurence": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition.commodityFlowOccurence",
+                    "$ref": "#/definitions/CommodityDirectionKind"
+                },
+                "measurement_Unit.name": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#Unit.name",
+                    "$ref": "#/definitions/MeasurementUnitKind_String"
+                },
+                "quantityQualifier": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition.quantityQualifier",
+                    "type": "string"
+                },
+                "quantityType": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#QuantityDefinition.quantityType",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "measurement_Unit.name"
             ]
         },
         "Series_Period": {
@@ -416,6 +480,15 @@
                         "$ref": "#/definitions/Series_Period"
                     },
                     "minItems": 0
+                },
+                "QuantityDefinition": {
+                    "description": "",
+                    "modelReference": "http://iec.ch/TC57/CIM100#TimeSeries.QuantityDefinition",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/QuantityDefinition"
+                    },
+                    "minItems": 0
                 }
             },
             "required": [
@@ -512,51 +585,6 @@
                 "sender_MarketParticipant.marketRole.type",
                 "TimeSeries"
             ]
-        },
-        "EnvAsset": {
-            "id": "#EnvAsset",
-            "title": "EnvAsset",
-            "description": "",
-            "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "meterId": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.meterId",
-                    "type": "string"
-                },
-                "operatorId": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.operatorId",
-                    "type": "string"
-                },
-                "type": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#EnvAsset.type",
-                    "type": "string"
-                }
-            }
-        },
-        "Envelope": {
-            "id": "#Envelope",
-            "title": "Envelope",
-            "description": "",
-            "modelReference": "http://iec.ch/TC57/CIM100#Envelope",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "MessageDocumentHeader": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#Envelope.MessageDocumentHeader",
-                    "$ref": "#/definitions/MessageDocumentHeader"
-                },
-                "VHD_MarketDocument": {
-                    "description": "",
-                    "modelReference": "http://iec.ch/TC57/CIM100#MarketDocument",
-                    "$ref": "#/definitions/VHD_MarketDocument"
-                }
-            }
         },
         "ESMP_DateTime": {
             "id": "#ESMP_DateTime",
